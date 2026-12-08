@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="En fristående AI-baserad samtalsupplevelse.">
+  <title>Samtal — AI-möte</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <div class="topline">
+      <div class="timer"><span id="timer">04:00</span><i>/</i><b>04:00</b></div>
+      <div class="crest" aria-label="Samtal"><span>✦</span><strong>AI</strong></div>
+    </div>
+
+    <section class="scene" aria-label="Samtalspartner">
+      <div class="scene-glow"></div>
+      <div class="portrait" id="portrait" aria-hidden="true">
+        <div class="head"><div class="hair"></div><div class="ear left"></div><div class="ear right"></div><div class="face"><i class="eye one"></i><i class="eye two"></i><i class="nose"></i><i class="mouth"></i></div><div class="neck"></div></div>
+        <div class="body-shape"><div class="shirt-fold"></div></div>
+      </div>
+      <video id="partnerVideo" class="partner-video" playsinline loop muted></video>
+      <div class="scene-vignette"></div>
+      <div class="stage-label"><span id="stageNumber">1</span> / 4</div>
+      <div class="stage-track" id="stageTrack"><span class="active"></span><span></span><span></span><span></span></div>
+      <div class="score">
+        <strong id="scoreValue">0.00</strong>
+        <div class="score-bars" id="scoreBars"></div>
+      </div>
+      <div class="subtitle" id="subtitle">Hej! Vad roligt att få träffa dig. Hur känns dagen så här långt?</div>
+      <div class="video-tools">
+        <label class="tool" for="videoFile" title="Välj egen videobakgrund"><span>▣</span><small>Video</small></label>
+        <input id="videoFile" type="file" accept="video/*" hidden>
+        <button class="tool" id="captionsBtn" title="Visa eller dölj textning"><span>CC</span><small>Text</small></button>
+      </div>
+    </section>
+
+    <section class="conversation" aria-label="Samtalskontroller">
+      <div class="side-actions">
+        <button class="gold-action active" id="talkTab"><span class="bubble-icon">!</span><small>Samtalet</small></button>
+        <button class="gold-action" id="relationTab"><span class="rings">◎</span><small>Relationen</small></button>
+      </div>
+      <div class="statusline"><span class="status-dot" id="statusDot"></span><span id="statusText">Redo att börja</span></div>
+      <div class="controls">
+        <button class="round-control" id="micBtn" aria-label="Starta röstinmatning" title="Prata"><span>🎙</span></button>
+        <button class="round-control mood" id="moodBtn" aria-label="Ge positiv feedback" title="Positiv feedback">🙂</button>
+        <button class="end-button" id="mainBtn">Starta samtalet</button>
+        <button class="round-control sound" id="soundBtn" aria-label="Slå på eller av uppläsning" title="Röst">◖))</button>
+      </div>
+      <div class="input-row" id="inputRow">
+        <input id="messageInput" type="text" maxlength="1000" placeholder="Skriv ett meddelande…" autocomplete="off">
+        <button id="sendBtn" aria-label="Skicka">➤</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="panel">
+    <button class="close" id="closePanel" aria-label="Stäng">×</button>
+    <div id="panelContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
